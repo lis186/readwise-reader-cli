@@ -1,0 +1,38 @@
+{
+  "name": "readwise-reader-cli",
+  "version": "0.1.0",
+  "description": "CLI tool for Readwise Reader API",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "reader": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": [
+    "readwise",
+    "reader",
+    "cli",
+    "reading-list"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0",
+    "tsx": "^4.6.0"
+  },
+  "dependencies": {
+    "commander": "^12.0.0",
+    "dotenv": "^16.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
