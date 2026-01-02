@@ -1,23 +1,20 @@
 import type { ReadwiseApiClient } from '../api-client.js';
-import type { ListDocumentsParams, DocumentLocation, DocumentCategory } from '../types.js';
+import type { DocumentLocation, DocumentCategory, BaseCommandOptions } from '../types.js';
+import { removeUndefined } from '../types.js';
 
-export interface ListCommandOptions {
+export interface ListCommandOptions extends BaseCommandOptions {
   location?: DocumentLocation;
   category?: DocumentCategory;
   limit?: number;
-  json?: boolean;
 }
 
 export async function listDocuments(
   client: ReadwiseApiClient,
   options: ListCommandOptions = {}
 ): Promise<string> {
-  const params: ListDocumentsParams = {};
-
-  if (options.location) params.location = options.location;
-  if (options.category) params.category = options.category;
-
-  const response = await client.listDocuments(params);
+  const response = await client.listDocuments(
+    removeUndefined({ location: options.location, category: options.category })
+  );
   const documents = options.limit
     ? response.results.slice(0, options.limit)
     : response.results;

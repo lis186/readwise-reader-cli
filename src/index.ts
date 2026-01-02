@@ -27,6 +27,22 @@ function getClient(): ReadwiseApiClient {
   return new ReadwiseApiClient(token);
 }
 
+// Common error handling wrapper for command actions
+function withErrorHandling<T extends unknown[]>(
+  handler: (client: ReadwiseApiClient, ...args: T) => Promise<string>
+): (...args: T) => Promise<void> {
+  return async (...args: T) => {
+    try {
+      const client = getClient();
+      const result = await handler(client, ...args);
+      console.log(result);
+    } catch (error) {
+      console.error('Error:', (error as Error).message);
+      process.exit(1);
+    }
+  };
+}
+
 program
   .name('reader')
   .description('CLI tool for Readwise Reader API')
@@ -40,16 +56,7 @@ program
   .option('-c, --category <category>', 'Filter by category (article, email, pdf, etc.)')
   .option('-n, --limit <number>', 'Limit number of results', parseInt)
   .option('--json', 'Output as JSON')
-  .action(async (options) => {
-    try {
-      const client = getClient();
-      const result = await listDocuments(client, options);
-      console.log(result);
-    } catch (error) {
-      console.error('Error:', (error as Error).message);
-      process.exit(1);
-    }
-  });
+  .action(withErrorHandling(listDocuments));
 
 // Save document command
 program
@@ -62,16 +69,7 @@ program
   .option('-c, --category <category>', 'Category (article, email, pdf, etc.)')
   .option('--notes <notes>', 'Notes to add')
   .option('--json', 'Output as JSON')
-  .action(async (url, options) => {
-    try {
-      const client = getClient();
-      const result = await saveDocument(client, url, options);
-      console.log(result);
-    } catch (error) {
-      console.error('Error:', (error as Error).message);
-      process.exit(1);
-    }
-  });
+  .action(withErrorHandling(saveDocument));
 
 // Update document command
 program
@@ -84,63 +82,27 @@ program
   .option('-c, --category <category>', 'New category')
   .option('--tags <tags>', 'New tags (comma-separated)', (val) => val.split(','))
   .option('--json', 'Output as JSON')
-  .action(async (id, options) => {
-    try {
-      const client = getClient();
-      const result = await updateDocument(client, id, options);
-      console.log(result);
-    } catch (error) {
-      console.error('Error:', (error as Error).message);
-      process.exit(1);
-    }
-  });
+  .action(withErrorHandling(updateDocument));
 
 // Delete document command
 program
   .command('delete <id>')
   .description('Delete a document')
   .option('--json', 'Output as JSON')
-  .action(async (id, options) => {
-    try {
-      const client = getClient();
-      const result = await deleteDocument(client, id, options);
-      console.log(result);
-    } catch (error) {
-      console.error('Error:', (error as Error).message);
-      process.exit(1);
-    }
-  });
+  .action(withErrorHandling(deleteDocument));
 
 // List tags command
 program
   .command('tags')
   .description('List all tags')
   .option('--json', 'Output as JSON')
-  .action(async (options) => {
-    try {
-      const client = getClient();
-      const result = await listTags(client, options);
-      console.log(result);
-    } catch (error) {
-      console.error('Error:', (error as Error).message);
-      process.exit(1);
-    }
-  });
+  .action(withErrorHandling(listTags));
 
 // Verify auth command
 program
   .command('auth')
   .description('Verify API token is valid')
   .option('--json', 'Output as JSON')
-  .action(async (options) => {
-    try {
-      const client = getClient();
-      const result = await verifyAuth(client, options);
-      console.log(result);
-    } catch (error) {
-      console.error('Error:', (error as Error).message);
-      process.exit(1);
-    }
-  });
+  .action(withErrorHandling(verifyAuth));
 
 program.parse();

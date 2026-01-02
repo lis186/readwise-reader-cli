@@ -5,14 +5,18 @@
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "reader": "./dist/index.js"
+    "reader": "./dist/index.js",
+    "readwise-reader-cli": "./dist/index.js"
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/index.ts",
     "test": "vitest",
     "test:run": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "prepublishOnly": "npm run test:run && npm run build"
   },
   "keywords": [
     "readwise",
@@ -20,8 +24,16 @@
     "cli",
     "reading-list"
   ],
-  "author": "",
+  "author": "lis186",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lis186/readwise-reader-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lis186/readwise-reader-cli/issues"
+  },
+  "homepage": "https://github.com/lis186/readwise-reader-cli#readme",
   "devDependencies": {
     "@types/node": "^20.10.0",
     "typescript": "^5.3.0",

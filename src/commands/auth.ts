@@ -1,8 +1,7 @@
 import type { ReadwiseApiClient } from '../api-client.js';
+import type { BaseCommandOptions } from '../types.js';
 
-export interface AuthCommandOptions {
-  json?: boolean;
-}
+export type AuthCommandOptions = BaseCommandOptions;
 
 export async function verifyAuth(
   client: ReadwiseApiClient,

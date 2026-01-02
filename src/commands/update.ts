@@ -1,14 +1,14 @@
 import type { ReadwiseApiClient } from '../api-client.js';
-import type { UpdateDocumentParams, DocumentLocation, DocumentCategory } from '../types.js';
+import type { UpdateDocumentParams, DocumentLocation, DocumentCategory, BaseCommandOptions } from '../types.js';
+import { removeUndefined } from '../types.js';
 
-export interface UpdateCommandOptions {
+export interface UpdateCommandOptions extends BaseCommandOptions {
   title?: string;
   author?: string;
   summary?: string;
   location?: DocumentLocation;
   category?: DocumentCategory;
   tags?: string[];
-  json?: boolean;
 }
 
 export async function updateDocument(
@@ -17,14 +17,7 @@ export async function updateDocument(
   options: UpdateCommandOptions = {}
 ): Promise<string> {
   const { json, ...params } = options;
-
-  // Remove undefined values
-  const cleanParams: UpdateDocumentParams = {};
-  Object.entries(params).forEach(([key, value]) => {
-    if (value !== undefined) {
-      (cleanParams as Record<string, unknown>)[key] = value;
-    }
-  });
+  const cleanParams = removeUndefined<UpdateDocumentParams>(params);
 
   if (Object.keys(cleanParams).length === 0) {
     throw new Error('At least one field must be provided to update');

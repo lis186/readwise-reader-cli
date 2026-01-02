@@ -1,14 +1,14 @@
 import type { ReadwiseApiClient } from '../api-client.js';
-import type { SaveDocumentParams, DocumentLocation, DocumentCategory } from '../types.js';
+import type { SaveDocumentParams, DocumentLocation, DocumentCategory, BaseCommandOptions } from '../types.js';
+import { removeUndefined } from '../types.js';
 
-export interface SaveCommandOptions {
+export interface SaveCommandOptions extends BaseCommandOptions {
   title?: string;
   author?: string;
   tags?: string[];
   location?: DocumentLocation;
   category?: DocumentCategory;
   notes?: string;
-  json?: boolean;
 }
 
 export async function saveDocument(
@@ -16,7 +16,7 @@ export async function saveDocument(
   url: string,
   options: SaveCommandOptions = {}
 ): Promise<string> {
-  const params: SaveDocumentParams = {
+  const params = removeUndefined<SaveDocumentParams>({
     url,
     title: options.title,
     author: options.author,
@@ -24,13 +24,6 @@ export async function saveDocument(
     location: options.location,
     category: options.category,
     notes: options.notes,
-  };
-
-  // Remove undefined values
-  Object.keys(params).forEach((key) => {
-    if (params[key as keyof SaveDocumentParams] === undefined) {
-      delete params[key as keyof SaveDocumentParams];
-    }
   });
 
   const response = await client.saveDocument(params);

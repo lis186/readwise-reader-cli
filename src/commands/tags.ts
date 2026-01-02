@@ -1,8 +1,7 @@
 import type { ReadwiseApiClient } from '../api-client.js';
+import type { BaseCommandOptions } from '../types.js';
 
-export interface TagsCommandOptions {
-  json?: boolean;
-}
+export type TagsCommandOptions = BaseCommandOptions;
 
 export async function listTags(
   client: ReadwiseApiClient,

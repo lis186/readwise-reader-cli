@@ -1,8 +1,7 @@
 import type { ReadwiseApiClient } from '../api-client.js';
+import type { BaseCommandOptions } from '../types.js';
 
-export interface DeleteCommandOptions {
-  json?: boolean;
-}
+export type DeleteCommandOptions = BaseCommandOptions;
 
 export async function deleteDocument(
   client: ReadwiseApiClient,

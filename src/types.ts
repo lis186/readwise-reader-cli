@@ -93,14 +93,21 @@ export interface UpdateDocumentParams {
   tags?: string[];
 }
 
-// Tag from API
-export interface ApiTag {
-  name: string;
-}
-
 // List tags response
 export interface ListTagsResponse {
   count: number;
   nextPageCursor: string | null;
-  results: ApiTag[];
+  results: Tag[];
+}
+
+// Base command options shared across commands
+export interface BaseCommandOptions {
+  json?: boolean;
+}
+
+// Utility function to remove undefined values from an object
+export function removeUndefined<T extends object>(obj: T): T {
+  return Object.fromEntries(
+    Object.entries(obj).filter(([_, v]) => v !== undefined)
+  ) as T;
 }

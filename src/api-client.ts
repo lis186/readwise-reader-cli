@@ -55,16 +55,12 @@ export class ReadwiseApiClient {
 
   async listDocuments(params: ListDocumentsParams = {}): Promise<ListDocumentsResponse> {
     const searchParams = new URLSearchParams();
-
-    if (params.id) searchParams.set('id', params.id);
-    if (params.updatedAfter) searchParams.set('updatedAfter', params.updatedAfter);
-    if (params.location) searchParams.set('location', params.location);
-    if (params.category) searchParams.set('category', params.category);
-    if (params.pageCursor) searchParams.set('pageCursor', params.pageCursor);
-    if (params.withHtmlContent) searchParams.set('withHtmlContent', 'true');
+    Object.entries(params)
+      .filter(([_, v]) => v !== undefined)
+      .forEach(([k, v]) => searchParams.set(k, v === true ? 'true' : String(v)));
 
     const query = searchParams.toString();
-    const endpoint = `/list/${query ? `?${query}` : ''}`;
+    const endpoint = query ? `/list/?${query}` : '/list/';
 
     return this.request<ListDocumentsResponse>(endpoint);
   }
