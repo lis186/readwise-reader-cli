@@ -4,7 +4,7 @@ A command-line interface for the [Readwise Reader](https://readwise.io/read) API
 
 [![npm version](https://img.shields.io/npm/v/readwise-reader-cli.svg)](https://www.npmjs.com/package/readwise-reader-cli)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Test](https://github.com/anthropics/readwise-reader-cli/actions/workflows/test.yml/badge.svg)](https://github.com/anthropics/readwise-reader-cli/actions/workflows/test.yml)
+[![Test](https://github.com/lis186/readwise-reader-cli/actions/workflows/test.yml/badge.svg)](https://github.com/lis186/readwise-reader-cli/actions/workflows/test.yml)
 
 ## Installation
 
@@ -194,7 +194,7 @@ For full API documentation, see [readwise.io/api_deets](https://readwise.io/api_
 
 ```bash
 # Clone the repository
-git clone https://github.com/anthropics/readwise-reader-cli.git
+git clone https://github.com/lis186/readwise-reader-cli.git
 cd readwise-reader-cli
 
 # Install dependencies

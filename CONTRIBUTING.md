@@ -7,7 +7,7 @@ Thank you for your interest in contributing! This document provides guidelines a
 1. Fork and clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/readwise-reader-cli.git
+git clone https://github.com/lis186/readwise-reader-cli.git
 cd readwise-reader-cli
 ```
 
