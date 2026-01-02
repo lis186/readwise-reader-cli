@@ -1,0 +1,21 @@
+# Source files
+src/
+tests/
+
+# Config files
+tsconfig.json
+vitest.config.ts
+.env
+.env.example
+
+# Development
+.git/
+.github/
+node_modules/
+coverage/
+
+# Misc
+*.log
+.DS_Store
+*.md
+!README.md

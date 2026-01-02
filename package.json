@@ -1,12 +1,18 @@
 {
   "name": "readwise-reader-cli",
   "version": "0.1.0",
-  "description": "CLI tool for Readwise Reader API",
+  "description": "CLI tool for Readwise Reader API - manage documents, highlights, and books from the terminal",
   "type": "module",
   "main": "dist/index.js",
+  "types": "dist/types/index.d.ts",
   "bin": {
     "readwise": "./dist/index.js"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "dev": "tsx src/index.ts",
     "build": "tsc",
@@ -14,17 +20,28 @@
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
     "lint": "eslint src --ext .ts",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run test:run && npm run build"
   },
   "keywords": [
     "readwise",
     "reader",
     "cli",
     "highlights",
-    "reading"
+    "reading",
+    "books",
+    "articles",
+    "command-line"
   ],
-  "author": "",
+  "author": "Justin Lee",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anthropics/readwise-reader-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/anthropics/readwise-reader-cli/issues"
+  },
+  "homepage": "https://github.com/anthropics/readwise-reader-cli#readme",
   "devDependencies": {
     "@types/node": "^20.10.0",
     "typescript": "^5.3.0",
